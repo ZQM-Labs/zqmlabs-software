@@ -4,7 +4,7 @@
 - Repository: `ZQM-Labs/zqmlabs-software`
 - Brand context: ZQM Labs; verify actual ownership for shared or legacy components.
 - Visibility at installation: public.
-- Repository role: ZQM Labs repository. Establish its actual purpose and canonical ownership from README, source tree, ADRs, and current consumers before changing behavior or interfaces.
+- Repository role: Public static informational source for software.zqmlabs.com, describing ZQM Labs software components and intended handoffs; its direct-upload helper is tied to a Muse environment and the page does not prove linked services or fulfillment are deployed.
 
 ## Institutional context
 This is a public repository: include only approved public information. Do not copy private institutional records, client data, internal architecture, private endpoints, or operational details here. Request authorized context from the owner if nonpublic decisions are needed.
@@ -25,3 +25,8 @@ This is a public repository: include only approved public information. Do not co
 - Confirm scope and behavior from current source, not the repository name alone.
 - Update docs/provenance when interfaces, schemas, datasets, procedures, or public claims change.
 - Report outcome, evidence, blockers, and next action.
+
+## Repository-specific operating boundaries
+- Keep this site informational. Verify each linked player, API, tracker, and payment/fulfillment service independently before claiming availability or production readiness.
+- `deploy.py` depends on a fixed Muse credential-helper path and surrogate Cloudflare credential; it is not a portable uploader. Do not run deployment or expose that credential without explicit authorization.
+- Do not claim a local static preview proves production publication, service integration, or end-to-end customer delivery.
