@@ -50,12 +50,12 @@ The direct-upload script is a Muse-environment helper, not a portable uploader. 
 
 Maintained independently by ZQM Labs. The page is a single static `site/index.html`; the deployment helper depends on the Muse environment and is not portable to a clean workstation. Recheck service descriptions, API availability, and payment/fulfillment status before changing public platform claims.
 
-## License
-
-MIT — see [LICENSE](LICENSE). Third-party software and content retain their own terms.
-
 ## History
 
 Stood up 2026-10-23 as a focused-content host (it previously mirrored
 the apex site), scoped to ZQM Labs' own software. Repo created the same
 day at Alex's direction so the source survives any single machine.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Third-party software and content retain their own terms.
