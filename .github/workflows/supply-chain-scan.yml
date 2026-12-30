@@ -1,0 +1,72 @@
+name: Supply Chain Security Scan
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  schedule:
+    - cron: "0 0 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+      - name: Audit Python dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          found=0
+          for manifest in requirements.txt requirements-dev.txt; do
+            if [ -f "$manifest" ]; then
+              found=1
+              python -m pip install --disable-pip-version-check pip-audit
+              pip-audit -r "$manifest"
+            fi
+          done
+          if [ -f pyproject.toml ]; then
+            python - <<'PY'
+          import tomllib
+          from pathlib import Path
+          data = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+          deps = data.get("project", {}).get("dependencies", [])
+          Path("/tmp/zqm-pyproject-requirements.txt").write_text("\n".join(deps) + ("\n" if deps else ""), encoding="utf-8")
+          PY
+            if [ -s /tmp/zqm-pyproject-requirements.txt ]; then
+              found=1
+              python -m pip install --disable-pip-version-check pip-audit
+              pip-audit -r /tmp/zqm-pyproject-requirements.txt
+            fi
+          fi
+          if [ "$found" -eq 0 ]; then echo "No external Python dependencies declared; Python audit not applicable."; fi
+      - name: Audit npm dependencies
+        shell: bash
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+            npm audit --audit-level=high
+          else
+            echo "No package-lock.json; npm audit not applicable."
+          fi
+      - name: Audit Go dependencies
+        shell: bash
+        run: |
+          if [ -f go.mod ]; then
+            go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+          else
+            echo "No go.mod; Go audit not applicable."
+          fi
