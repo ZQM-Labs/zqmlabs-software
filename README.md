@@ -59,3 +59,8 @@ day at Alex's direction so the source survives any single machine.
 ## License
 
 MIT — see [LICENSE](LICENSE). Third-party software and content retain their own terms.
+
+
+## ZQM maintainer workflow
+
+ZQM maintainers and authorized agents must complete an institutional-governance pre-flight before every work unit and a post-flight after every outcome, including research, planning, audits, implementation, no-change, blocked, and deferred work. If required context is unavailable, affected work is blocked. The private institutional source is intentionally not linked from this public repository. Preserve the published contribution guidance; material changes use branches and pull requests. Payment/fulfillment actions and deployment are separately approval-gated; this notice does not authorize them.
