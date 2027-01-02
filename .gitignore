@@ -13,3 +13,6 @@ venv/
 # Editor and OS files
 .DS_Store
 Thumbs.db
+
+# Build output (python3 build.py)
+dist/

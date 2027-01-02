@@ -1,0 +1,5 @@
+# Cloudflare Pages direct-upload project for software.zqmlabs.com.
+# Build first: python3 build.py  (see DEPLOY.md)
+name = "software"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"

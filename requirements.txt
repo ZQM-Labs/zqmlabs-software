@@ -1,0 +1,3 @@
+# Only deploy.py (the Muse-environment direct-upload helper) needs
+# this; build.py and the site itself have no dependencies.
+blake3==1.0.12
