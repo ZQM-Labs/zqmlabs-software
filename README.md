@@ -13,6 +13,12 @@ Source for **software.zqmlabs.com**, the ZQM Labs software-platform overview for
 ## Layout
 
 - `site/index.html` — the whole site (one self-contained page).
+- `build.py` — reproducible build: copies `site/` byte-exactly into
+  `dist/` and prints a sha256 manifest. Python 3 stdlib only, no
+  dependencies. Usage: `python3 build.py`.
+- `DEPLOY.md` — direct-upload deploy procedure (wrangler with
+  `--commit-hash`), verification, and rollback.
+- `wrangler.toml` — Cloudflare Pages project config (`dist/` output).
 - `deploy.py` — direct-upload deploy to the Cloudflare Pages project
   `software` (direct upload; not git-connected). Usage: `python3 deploy.py site main`.
   **Execution prerequisite:** this script imports Muse's credential helper from
@@ -30,11 +36,11 @@ Preview the static page locally without deploying it:
 python3 -m http.server 8000 --directory site
 ```
 
-Open `http://localhost:8000/`. The page is static; links to the player, backend, tracker, or payment flow do not establish that those services are live or integrated. There is no separate build step or local test suite in this repository.
+Open `http://localhost:8000/`. The page is static; links to the player, backend, tracker, or payment flow do not establish that those services are live or integrated. Build the deployable bundle with `python3 build.py` (writes `dist/`); see `DEPLOY.md` for the direct-upload deploy procedure.
 
 ## Validation
 
-The repository contains `site/index.html` and `deploy.py`; no CI workflow or automated test suite is present in the checked-in tree. Review the page locally and independently verify every linked service, API contract, and checkout/fulfillment claim before publication. A static preview does not prove service availability or end-to-end operation.
+CI (`.github/workflows/build-verify.yml`) builds `dist/` from `site/` on every pull request and push to `main`, verifies the bundle is a byte-exact copy, and runs `tests/test_build.py`. Review the page locally and independently verify every linked service, API contract, and checkout/fulfillment claim before publication. A static preview does not prove service availability or end-to-end operation.
 
 ## Security
 
